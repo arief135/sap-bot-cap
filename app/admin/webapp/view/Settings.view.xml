@@ -1,0 +1,46 @@
+<mvc:View
+    controllerName="id.apnv.app.admin.controller.Settings"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    displayBlock="true"
+    height="100%">
+
+    <Page id="settingsPage" title="{i18n>settingsTitle}" backgroundDesign="Solid" class="orbitPage">
+        <content>
+            <VBox class="sapUiMediumMargin" width="auto">
+                <form:SimpleForm
+                    editable="true"
+                    layout="ColumnLayout"
+                    columnsM="1"
+                    columnsL="1"
+                    columnsXL="1"
+                    title="{i18n>settingsAppearance}">
+                    <form:content>
+                        <Label text="{i18n>settingsTheme}" />
+                        <Select id="themeSelect" change=".onThemeChange" selectedKey="sap_horizon">
+                            <core:Item key="sap_horizon" text="{i18n>themeHorizon}" />
+                            <core:Item key="sap_horizon_dark" text="{i18n>themeHorizonDark}" />
+                            <core:Item key="sap_horizon_hcb" text="{i18n>themeHorizonHcb}" />
+                            <core:Item key="sap_horizon_hcw" text="{i18n>themeHorizonHcw}" />
+                        </Select>
+
+                        <Label text="{i18n>settingsCompact}" />
+                        <Switch id="densitySwitch" change=".onDensityChange" customTextOn=" " customTextOff=" " />
+
+                        <Label text="{i18n>settingsSideExpanded}" />
+                        <Switch state="{app>/sideExpanded}" customTextOn=" " customTextOff=" " />
+                    </form:content>
+                </form:SimpleForm>
+
+                <MessageStrip
+                    text="{i18n>settingsHint}"
+                    type="Information"
+                    showIcon="true"
+                    class="sapUiMediumMarginTop" />
+            </VBox>
+        </content>
+    </Page>
+
+</mvc:View>

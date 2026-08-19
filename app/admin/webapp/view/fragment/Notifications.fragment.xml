@@ -1,0 +1,26 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m">
+    <ResponsivePopover
+        id="notificationsPopover"
+        title="{i18n>notificationsTitle}"
+        placement="Bottom"
+        contentWidth="24rem">
+        <content>
+            <List
+                items="{launchpad>/notifications}"
+                showSeparators="Inner"
+                noDataText="{i18n>notificationsEmpty}">
+                <NotificationListItem
+                    title="{launchpad>title}"
+                    description="{launchpad>description}"
+                    datetime="{launchpad>datetime}"
+                    priority="{launchpad>priority}"
+                    showCloseButton="true"
+                    close=".onNotificationClose"
+                    press=".onNotificationPress"
+                    authorInitials="{launchpad>authorInitials}" />
+            </List>
+        </content>
+    </ResponsivePopover>
+</core:FragmentDefinition>

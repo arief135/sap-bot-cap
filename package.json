@@ -1,29 +1,60 @@
 {
   "name": "sap-bot-cap",
   "version": "1.0.0",
-  "description": "A simple CAP project.",
-  "repository": "<Add your repository here>",
-  "license": "UNLICENSED",
-  "private": true,
+  "description": "Welcome to your new project.",
+  "homepage": "https://github.com/arief135/sap-bot-cap#readme",
+  "bugs": {
+    "url": "https://github.com/arief135/sap-bot-cap/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arief135/sap-bot-cap.git"
+  },
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "cds-serve",
+    "watch-admin": "cds watch --open id.apnv.app.admin/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "undeploy": "cf undeploy sap-bot-cap --delete-services --delete-service-keys --delete-service-brokers",
+    "build": "rimraf resources mta_archives && mbt build --mtar archive",
+    "deploy": "cf deploy mta_archives/archive.mtar --retries 1"
+  },
+  "keywords": [],
   "dependencies": {
-    "@cap-js/postgres": "^1.4.1",
-    "@sap/cds": "^7",
-    "express": "^4"
+    "@cap-js/postgres": "^3",
+    "@sap/cds": "^10",
+    "@sap/xssec": "^4"
   },
   "devDependencies": {
-    "@cap-js/sqlite": "^1",
-    "cds-plugin-ui5": "^0.6.13"
+    "@cap-js/cds-typer": ">=0.1",
+    "@cap-js/cds-types": "^0.18.0",
+    "@cap-js/sqlite": "^3",
+    "@sap/cds-dk": "^10",
+    "@types/node": "^24.0.0",
+    "cds-plugin-ui5": "^0.17.0",
+    "mbt": "^1.2.49",
+    "rimraf": "^5.0.5",
+    "tsx": "^4",
+    "typescript": "^7.0.0"
   },
-  "scripts": {
-    "start": "cds-serve",
-    "watch": "cds watch",
-    "watch:pg": "cds watch --profile pg",
-    "watch-admin-": "cds watch --open admin/index.html?sap-ui-xx-viewCache=false --livereload false"
+  "private": true,
+  "imports": {
+    "#cds-models/*": "./@cds-models/*/index.js"
   },
-  "sapux": [
-    "app/admin"
-  ],
+  "cds": {
+    "requires": {
+      "[production]": {
+        "auth": "xsuaa"
+      },
+      "html5-repo": true,
+      "destinations": true
+    }
+  },
   "workspaces": [
     "app/*"
+  ],
+  "sapux": [
+    "app/admin"
   ]
 }

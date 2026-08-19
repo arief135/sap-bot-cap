@@ -1,0 +1,96 @@
+<mvc:View
+    controllerName="id.apnv.app.admin.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:tnt="sap.tnt"
+    xmlns:f="sap.f"
+    xmlns="sap.m"
+    displayBlock="true"
+    height="100%">
+
+    <tnt:ToolPage
+        id="toolPage"
+        sideExpanded="{app>/sideExpanded}">
+
+        <!-- Shell header: the ShellBar implements sap.tnt.IToolHeader and replaces the classic FLP shell -->
+        <tnt:header>
+            <f:ShellBar
+                id="shellBar"
+                title="{i18n>appTitle}"
+                secondTitle="{i18n>appSubtitle}"
+                homeIcon="sap-icon://grid"
+                showMenuButton="true"
+                showNotifications="true"
+                notificationsNumber="{app>/notificationCount}"
+                showProductSwitcher="true"
+                menuButtonPressed=".onMenuButtonPressed"
+                homeIconPressed=".onHomePressed"
+                notificationsPressed=".onNotificationsPressed"
+                productSwitcherPressed=".onProductSwitcherPressed"
+                avatarPressed=".onAvatarPressed">
+                <f:searchManager>
+                    <f:SearchManager
+                        id="searchManager"
+                        placeholder="{i18n>searchPlaceholder}"
+                        search=".onShellSearch" />
+                </f:searchManager>
+                <f:profile>
+                    <f:Avatar
+                        initials="{launchpad>/user/initials}"
+                        tooltip="{launchpad>/user/name}" />
+                </f:profile>
+            </f:ShellBar>
+        </tnt:header>
+
+        <!-- Side navigation: replaces FLP spaces/pages navigation -->
+        <tnt:sideContent>
+            <tnt:SideNavigation
+                id="sideNavigation"
+                selectedKey="{app>/selectedKey}"
+                itemSelect=".onNavItemSelect">
+                <tnt:NavigationList>
+                    <tnt:NavigationListItem
+                        text="{i18n>navHome}"
+                        icon="sap-icon://home"
+                        key="home" />
+                    <tnt:NavigationListItem
+                        text="{i18n>navWorkspaces}"
+                        icon="sap-icon://org-chart"
+                        expanded="false">
+                        <tnt:NavigationListItem
+                            text="{i18n>navSales}"
+                            key="ws-sales" />
+                        <tnt:NavigationListItem
+                            text="{i18n>navProcurement}"
+                            key="ws-procurement" />
+                        <tnt:NavigationListItem
+                            text="{i18n>navFinance}"
+                            key="ws-finance" />
+                    </tnt:NavigationListItem>
+                    <tnt:NavigationListItem
+                        text="{i18n>navCatalog}"
+                        icon="sap-icon://course-book"
+                        key="catalog" />
+                </tnt:NavigationList>
+                <tnt:fixedItem>
+                    <tnt:NavigationList>
+                        <tnt:NavigationListItem
+                            text="{i18n>navSettings}"
+                            icon="sap-icon://action-settings"
+                            key="settings" />
+                        <tnt:NavigationListItem
+                            text="{i18n>navHelp}"
+                            icon="sap-icon://sys-help"
+                            key="help" />
+                    </tnt:NavigationList>
+                </tnt:fixedItem>
+            </tnt:SideNavigation>
+        </tnt:sideContent>
+
+        <!-- Main content area: router places the pages here -->
+        <tnt:mainContents>
+            <NavContainer id="navContainer" height="100%" />
+        </tnt:mainContents>
+
+    </tnt:ToolPage>
+
+</mvc:View>

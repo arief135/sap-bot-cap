@@ -1,7 +1,7 @@
 {
-  "_version": "1.59.0",
+  "_version": "1.86.0",
   "sap.app": {
-    "id": "admin",
+    "id": "id.apnv.app.admin",
     "type": "application",
     "i18n": "i18n/i18n.properties",
     "applicationVersion": {
@@ -11,17 +11,16 @@
     "description": "{{appDescription}}",
     "resources": "resources.json",
     "sourceTemplate": {
-      "id": "@sap/generator-fiori:lrop",
-      "version": "1.12.1",
-      "toolsId": "500c4d00-c4c2-40e6-b08c-c2bd82573858"
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.30.0",
+      "toolsId": "98150f6d-af9c-45c9-a8a8-9e75c331c8cc"
     },
     "dataSources": {
       "mainService": {
-        "uri": "/odata/v4/bot/",
+        "uri": "/management/",
         "type": "OData",
         "settings": {
           "annotations": [],
-          "localUri": "localService/metadata.xml",
           "odataVersion": "4.0"
         }
       }
@@ -46,12 +45,10 @@
   "sap.ui5": {
     "flexEnabled": true,
     "dependencies": {
-      "minUI5Version": "1.120.4",
+      "minUI5Version": "1.151.0",
       "libs": {
         "sap.m": {},
-        "sap.ui.core": {},
-        "sap.ushell": {},
-        "sap.fe.templates": {}
+        "sap.ui.core": {}
       }
     },
     "contentDensities": {
@@ -62,76 +59,75 @@
       "i18n": {
         "type": "sap.ui.model.resource.ResourceModel",
         "settings": {
-          "bundleName": "admin.i18n.i18n"
+          "bundleName": "id.apnv.app.admin.i18n.i18n"
         }
       },
       "": {
         "dataSource": "mainService",
         "preload": true,
         "settings": {
-          "synchronizationMode": "None",
           "operationMode": "Server",
           "autoExpandSelect": true,
           "earlyRequests": true
         }
-      },
-      "@i18n": {
-        "type": "sap.ui.model.resource.ResourceModel",
-        "uri": "i18n/i18n.properties"
       }
     },
     "resources": {
-      "css": []
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
     },
     "routing": {
-      "config": {},
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "id.apnv.app.admin.view",
+        "async": true,
+        "viewPath": "id.apnv.app.admin.view"
+      },
       "routes": [
         {
-          "pattern": ":?query:",
-          "name": "BotList",
-          "target": "BotList"
+          "name": "home",
+          "pattern": "",
+          "target": "home"
         },
         {
-          "pattern": "Bot({key}):?query:",
-          "name": "BotObjectPage",
-          "target": "BotObjectPage"
+          "name": "catalog",
+          "pattern": "catalog/:query:",
+          "target": "catalog"
+        },
+        {
+          "name": "settings",
+          "pattern": "settings",
+          "target": "settings"
         }
       ],
       "targets": {
-        "BotList": {
-          "type": "Component",
-          "id": "BotList",
-          "name": "sap.fe.templates.ListReport",
-          "options": {
-            "settings": {
-              "contextPath": "/Bot",
-              "variantManagement": "Page",
-              "navigation": {
-                "Bot": {
-                  "detail": {
-                    "route": "BotObjectPage"
-                  }
-                }
-              }
-            }
-          }
+        "home": {
+          "name": "Home",
+          "id": "home"
         },
-        "BotObjectPage": {
-          "type": "Component",
-          "id": "BotObjectPage",
-          "name": "sap.fe.templates.ObjectPage",
-          "options": {
-            "settings": {
-              "editableHeaderContent": false,
-              "contextPath": "/Bot"
-            }
-          }
+        "catalog": {
+          "name": "Catalog",
+          "id": "catalog"
+        },
+        "settings": {
+          "name": "Settings",
+          "id": "settings"
         }
       }
+    },
+    "rootView": {
+      "viewName": "id.apnv.app.admin.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
     }
-  },
-  "sap.fiori": {
-    "registrationIds": [],
-    "archeType": "transactional"
   }
 }
