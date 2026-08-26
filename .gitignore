@@ -34,3 +34,6 @@ mta_archives/
 @cds-models
 app/admin/dist/
 resources/
+
+app/bot-configuration/dist/
+.env

@@ -146,6 +146,7 @@ export default class App extends BaseController {
             case "home":
             case "catalog":
             case "settings":
+            case "bot-configuration":
                 this.navTo(key);
                 break;
             case "help":

@@ -1,0 +1,97 @@
+<mvc:View
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:macros="sap.fe.macros"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    controllerName="id.apnv.app.botconfiguration.ext.view.Main"
+>
+    <macros:Page
+        id="Page"
+        title="Bot Configuration"
+        showFooter="true"
+    >
+
+		<!-- Actions aggregation -->
+		<macros:actions>
+			<Button id="_IDGenButton3" text="Edit" press=".onEdit" type="Default" enabled="{=!${ui>/isEditable}}" />
+		</macros:actions>
+
+        <macros:items>
+            <form:SimpleForm
+                id="Form"
+                title="Bot Token"
+                editable="true"
+                layout="ResponsiveGridLayout"
+            >
+                <form:content>
+                    <Label
+                        id="_IDGenLabel1"
+                        text="Bot Token"
+                    />
+                    <Input
+                        id="botTokenInput"
+                        value="{tokenModel>/telegramToken}"
+                        placeholder="Enter your bot token"
+                        editable="{ui>/isEditable}"
+                    />
+                    <Label
+                        id="_IDGenLabel2"
+                        text="Webhook Secret"
+                    />
+                    <Input
+                        id="webhookSecretInput"
+                        value="{tokenModel>/webhookSecret}"
+                        placeholder="Enter your webhook secret"
+                        editable="{ui>/isEditable}"
+                    />
+
+                    <Label id="_IDGenLabel3"
+                        text="Webhook URL"
+                    />
+                    <Text
+                        id="baseUrlText"
+                        text="{tokenModel>/baseUrl}/telegram/webhook"
+                    />
+
+                    <Label id="_IDGenLabel"
+                        text="Webhook Status"
+                    />
+                    <Text
+                        id="webhookStatusText"
+                        text="{tokenModel>/webhookStatus}"
+                    />
+                    
+                    <Button
+                        id="syncWebhookButton"
+                        text="Sync Webhook"
+                        press=".onSyncWebhook"
+                        type="Default"
+                        enabled="{=${tokenModel>/webhookStatus} === 'Not Synced'}"
+                    />
+                </form:content>
+            </form:SimpleForm>
+        </macros:items>
+
+        <macros:footer>
+            <OverflowToolbar id="_IDGenOverflowToolbar1" visible="{ui>/isEditable}">
+                <ToolbarSpacer id="_IDGenToolbarSpacer" />
+                <Button
+                    id="_IDGenButton"
+                    text="Save"
+                    press=".onSave"
+                    type="Accept"
+                    icon=""
+                />
+                <Button
+                    id="_IDGenButton1"
+                    text="Cancel"
+                    press=".onCancel"
+                    type="Reject"
+                    icon=""
+                />
+            </OverflowToolbar>
+        </macros:footer>
+    </macros:Page>
+</mvc:View>

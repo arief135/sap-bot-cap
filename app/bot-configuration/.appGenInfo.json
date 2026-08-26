@@ -1,0 +1,28 @@
+{
+  "generationParameters": {
+    "generationDate": "Wed Aug 19 2026 15:08:31 GMT+0700 (Western Indonesia Time)",
+    "generatorPlatform": "CLI",
+    "serviceType": "Local CAP",
+    "metadataFilename": "",
+    "serviceUrl": "http://localhost:4004/management/",
+    "appName": "bot-configuration",
+    "appTitle": "Bot Configuration",
+    "appDescription": "An SAP Fiori application.",
+    "appNamespace": "id.apnv.app",
+    "ui5Theme": "sap_horizon",
+    "ui5Version": "1.151.0",
+    "enableEslint": true,
+    "enableTypeScript": true,
+    "showMockDataInfo": false,
+    "generatorVersion": "1.30.0",
+    "template": "Custom Page V4",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [
+      {
+        "type": "Main Entity",
+        "value": "BotConfig"
+      }
+    ],
+    "launchText": "To launch the generated app, start your CAP project:  and navigate to the following location in your browser:\n\nhttp://localhost:4004/id.apnv.app.botconfiguration/index.html"
+  }
+}

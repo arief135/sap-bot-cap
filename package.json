@@ -18,7 +18,8 @@
     "watch-admin": "cds watch --open id.apnv.app.admin/index.html?sap-ui-xx-viewCache=false --livereload false",
     "undeploy": "cf undeploy sap-bot-cap --delete-services --delete-service-keys --delete-service-brokers",
     "build": "rimraf resources mta_archives && mbt build --mtar archive",
-    "deploy": "cf deploy mta_archives/archive.mtar --retries 1"
+    "deploy": "cf deploy mta_archives/archive.mtar --retries 1",
+    "watch-bot-configuration": "cds watch --open id.apnv.app.botconfiguration/index.html?sap-ui-xx-viewCache=false --livereload false"
   },
   "keywords": [],
   "dependencies": {
@@ -55,6 +56,13 @@
     "app/*"
   ],
   "sapux": [
-    "app/admin"
-  ]
+    "app/admin",
+    "app/bot-configuration"
+  ],
+  "allowScripts": {
+    "ui5-tooling-transpile@3.13.0": true,
+    "esbuild@0.28.2": true,
+    "fsevents@2.3.3": true,
+    "mbt@1.2.49": true
+  }
 }

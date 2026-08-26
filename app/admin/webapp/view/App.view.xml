@@ -49,27 +49,13 @@
                 itemSelect=".onNavItemSelect">
                 <tnt:NavigationList>
                     <tnt:NavigationListItem
-                        text="{i18n>navHome}"
+                        text="{i18n>navOverview}"
                         icon="sap-icon://home"
                         key="home" />
                     <tnt:NavigationListItem
-                        text="{i18n>navWorkspaces}"
-                        icon="sap-icon://org-chart"
-                        expanded="false">
-                        <tnt:NavigationListItem
-                            text="{i18n>navSales}"
-                            key="ws-sales" />
-                        <tnt:NavigationListItem
-                            text="{i18n>navProcurement}"
-                            key="ws-procurement" />
-                        <tnt:NavigationListItem
-                            text="{i18n>navFinance}"
-                            key="ws-finance" />
-                    </tnt:NavigationListItem>
-                    <tnt:NavigationListItem
-                        text="{i18n>navCatalog}"
-                        icon="sap-icon://course-book"
-                        key="catalog" />
+                        text="{i18n>navBotConfiguration}"
+                        icon="sap-icon://action-settings"
+                        key="bot-configuration" />
                 </tnt:NavigationList>
                 <tnt:fixedItem>
                     <tnt:NavigationList>

@@ -1,6 +1,13 @@
 {
   "routes": [
     {
+      "source": "^/telegram/webhook$",
+      "target": "/telegram/webhook",
+      "destination": "srv-api",
+      "authenticationType": "none",
+      "csrfProtection": false
+    },
+    {
       "source": "^/(.*)$",
       "target": "$1",
       "destination": "srv-api",
