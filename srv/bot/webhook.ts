@@ -1,7 +1,6 @@
 import type { Application, Request, Response } from 'express';
 import cds from '@sap/cds';
-import { BotConfig } from '#cds-models/id/apnv/sap/bot';
-import { send } from 'process';
+import { getActiveBotConfig } from '../management-service';
 
 const log = cds.log('telegram-webhook');
 
@@ -96,27 +95,6 @@ async function isAuthorized(
 
     return false;
 }
-
-var activeBotConfigCache: BotConfig | null = null;
-
-async function refreshActiveBotConfig() {
-    const db = await cds.connect.to('db');
-    const BotConfigDb = db.entities['BotConfig'];
-    activeBotConfigCache = await db.run(SELECT.one(BotConfigDb).where({ active: true }));
-}
-
-async function getActiveBotConfig(): Promise<BotConfig> {
-    if (activeBotConfigCache) {
-        return activeBotConfigCache;
-    } else {
-        await refreshActiveBotConfig(); // Refresh the cache in the background
-        if (activeBotConfigCache) {
-            return activeBotConfigCache;
-        }
-        throw new Error('Active bot config not found');
-    }
-}
-
 
 /**
  * Register the Telegram webhook route on the CAP Express app.

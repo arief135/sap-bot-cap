@@ -24,8 +24,13 @@
   "keywords": [],
   "dependencies": {
     "@cap-js/postgres": "^3",
+    "@langchain/core": "^1.2.9",
+    "@langchain/langgraph": "^1.4.12",
+    "@langchain/ollama": "^1.3.0",
+    "@modelcontextprotocol/sdk": "^1.30.0",
     "@sap/cds": "^10",
-    "@sap/xssec": "^4"
+    "@sap/xssec": "^4",
+    "langchain": "^1.5.10"
   },
   "devDependencies": {
     "@cap-js/cds-typer": ">=0.1",

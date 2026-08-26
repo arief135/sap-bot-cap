@@ -4,6 +4,27 @@ import type { Request, Service } from '@sap/cds';
 
 const log = cds.log('management-service');
 
+var activeBotConfigCache: BotConfig | null = null;
+
+export async function refreshActiveBotConfig() {
+    const db = await cds.connect.to('db');
+    const BotConfigDb = db.entities['BotConfig'];
+    activeBotConfigCache = await db.run(SELECT.one(BotConfigDb).where({ active: true }));
+}
+
+export async function getActiveBotConfig(): Promise<BotConfig> {
+    if (activeBotConfigCache) {
+        return activeBotConfigCache;
+    } else {
+        await refreshActiveBotConfig(); // Refresh the cache in the background
+        if (activeBotConfigCache) {
+            return activeBotConfigCache;
+        }
+        throw new Error('Active bot config not found');
+    }
+}
+
+
 export default class ManagementService extends cds.ApplicationService {
 
     private db: cds.DatabaseService | null = null;
@@ -54,15 +75,9 @@ export default class ManagementService extends cds.ApplicationService {
         await super.init();
     }
 
-    async getActiveBotConfig(): Promise<BotConfig> {
-        if (!this.db) throw new Error('Database not initialized');
-        const BotConfigDb = this.db.entities['BotConfig'];
-        return this.db.run(SELECT.one(BotConfigDb).where({ active: true }));
-    }
-
     async getWebhookStatus(baseUrl: string) {
         // get telegram webhook status and URL from the bot configuration
-        const activeBotConfig = await this.getActiveBotConfig();
+        const activeBotConfig = await getActiveBotConfig();
 
         const token = activeBotConfig.telegramToken;
         const url = `https://api.telegram.org/bot${token}/getWebhookInfo`;
@@ -77,7 +92,7 @@ export default class ManagementService extends cds.ApplicationService {
         const currentUrl = data.result?.url || '';
         const configUrl = baseUrl + '/telegram/webhook';
         const isActive = currentUrl === configUrl
-        
+
         // Implement the logic to get the webhook status
         return {
             status: isActive,
@@ -87,13 +102,13 @@ export default class ManagementService extends cds.ApplicationService {
 
     async syncWebhook(baseUrl: string) {
         // set telegram webhook to the provided hostname
-        const activeBotConfig = await this.getActiveBotConfig();
+        const activeBotConfig = await getActiveBotConfig();
         const token = activeBotConfig.telegramToken;
         const url = `https://api.telegram.org/bot${token}/setWebhook`;
         const res = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ 
+            body: JSON.stringify({
                 url: `${baseUrl}/telegram/webhook`,
                 secret_token: activeBotConfig.webhookSecret || undefined
             })
