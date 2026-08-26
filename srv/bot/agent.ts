@@ -1,5 +1,5 @@
 import { ChatOllama } from '@langchain/ollama';
-import { createAgent } from 'langchain';
+import { createAgent, ReactAgent } from 'langchain';
 import { HumanMessage, SystemMessage, BaseMessage } from '@langchain/core/messages';
 import type { DynamicTool } from '@langchain/core/tools';
 import cds from '@sap/cds';
@@ -81,4 +81,30 @@ export async function runAgent(
         log.error('Agent execution error:', err);
         return 'Sorry, I encountered an error while processing your request. Please try again.';
     }
+}
+
+export async function runAgentStateless(
+    systemPrompt: string,
+    agent: ReactAgent,
+    history: BaseMessage[],
+    userMessage: string
+): Promise<string> {
+
+    // Build message list with history prepended
+    const messages: BaseMessage[] = [
+        new SystemMessage(systemPrompt),
+        ...history,
+        new HumanMessage(userMessage),
+    ];
+
+    try {
+        const result = await agent.invoke({ messages });
+        log.debug('Agent result:', result);
+        const lastMsg = result.messages?.[result.messages.length - 1];
+        return String(lastMsg?.content ?? 'I was unable to process your request.');
+    } catch (err: any) {
+        log.error('Agent execution error:', err);
+        return 'Sorry, I encountered an error while processing your request. Please try again.';
+    }
+
 }
